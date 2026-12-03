@@ -1,0 +1,11 @@
+{
+  "name": "kitchen-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node full_flow.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

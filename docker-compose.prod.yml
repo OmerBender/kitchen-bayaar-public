@@ -1,0 +1,107 @@
+# Production stack: PostgreSQL (internal), the app image, Caddy (HTTPS on 80/443).
+#   cp .env.production.example .env   # fill in real values
+#   docker compose -f docker-compose.prod.yml up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [data]
+    # No "ports", and the "data" network is internal: only the app container reaches PostgreSQL.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    image: kitchen-app:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      CORS_ORIGINS: https://${DOMAIN:?}
+      COOKIE_SECURE: "true"
+      # Uvicorn honours X-Forwarded-For / X-Forwarded-Proto ONLY from Caddy's fixed address below.
+      # Never "*": the app refuses to start in production with a wildcard.
+      FORWARDED_ALLOW_IPS: 172.30.10.10
+      # Logins: a normal login (12 h, ends after inactivity) or "remember me" (30 days).
+      SESSION_ABSOLUTE_HOURS: ${SESSION_ABSOLUTE_HOURS:-12}
+      SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-120}
+      SESSION_REMEMBER_DAYS: ${SESSION_REMEMBER_DAYS:-30}
+      # Guessing protection: 5 failures per username / per address -> lockout 5 min, then 10,
+      # then 15 (max). Passwords may be simple (>= PASSWORD_MIN_LENGTH, not the username, not a
+      # common word); this budget is what makes that safe.
+      LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-5}
+      LOGIN_WINDOW_SECONDS: ${LOGIN_WINDOW_SECONDS:-300}
+      LOGIN_LOCKOUT_MAX_SECONDS: ${LOGIN_LOCKOUT_MAX_SECONDS:-900}
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-8}
+      # Accounts are created on the first start from these. Once they exist the passwords are
+      # managed in the kitchen UI (משתמשים) or with `python -m app.accounts set-password`, and
+      # the SEED_*_PASSWORD lines can be removed from .env (they are optional here on purpose).
+      SEED_KITCHEN_USERNAME: ${SEED_KITCHEN_USERNAME:?}
+      SEED_KITCHEN_PASSWORD: ${SEED_KITCHEN_PASSWORD:-}
+      SEED_ROSH_HAAYIN_USERNAME: ${SEED_ROSH_HAAYIN_USERNAME:?}
+      SEED_ROSH_HAAYIN_PASSWORD: ${SEED_ROSH_HAAYIN_PASSWORD:-}
+      SEED_RAMAT_HASHARON_USERNAME: ${SEED_RAMAT_HASHARON_USERNAME:?}
+      SEED_RAMAT_HASHARON_PASSWORD: ${SEED_RAMAT_HASHARON_PASSWORD:-}
+      # One worker: the login rate limiter is in-process memory; 1 worker is ample for 3 users.
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
+      SEED_CATALOG: ${SEED_CATALOG:-/app/backend/seed/catalog.json}
+    volumes:
+      # Signatures and generated PDFs. Private: never served as static files. Back up with the DB.
+      - storage:/data/storage
+    # No "ports", and both networks are internal (no route to or from the internet): the API is
+    # reachable only through Caddy. The app needs no outbound internet (PDFs render locally).
+    networks: [edge, data]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      public: {}
+      edge:
+        # Fixed address: the only proxy the app trusts (FORWARDED_ALLOW_IPS above).
+        ipv4_address: 172.30.10.10
+
+volumes:
+  pgdata:
+  storage:
+  caddy_data:
+  caddy_config:
+
+networks:
+  # Caddy only: published ports 80/443 and outbound access for Let's Encrypt.
+  public:
+    driver: bridge
+  # Caddy <-> app. Internal: not routable from outside the host, no internet egress.
+  edge:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+  # app <-> PostgreSQL. Internal.
+  data:
+    driver: bridge
+    internal: true

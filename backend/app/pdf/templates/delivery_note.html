@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="meta">
+  <div><span>סניף</span><b>{{ branch.display_name }}</b></div>
+  <div><span>מועד שליחת ההזמנה</span><b class="num">{{ submitted_at }}</b></div>
+  <div><span>אישור סופי של המטבח</span><b class="num">{{ finalized_at }}</b></div>
+</div>
+<table>
+  <thead><tr><th class="c" style="width:8mm">#</th><th>מוצר</th><th class="c" style="width:20mm">מבוקש</th><th class="c" style="width:20mm">סופק</th><th class="c" style="width:20mm">הפרש</th><th style="width:48mm">הערה</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td class="c num">{{ loop.index }}</td>
+      <td>{{ it.name }} <span class="cat">· {{ it.category_label }}</span></td>
+      <td class="c num">{{ it.requested }}</td>
+      <td class="c num"><b>{{ it.supplied }}</b></td>
+      <td class="c num {% if it.diff < 0 %}short{% elif it.diff > 0 %}over{% else %}ok{% endif %}">{% if it.diff == 0 %}–{% else %}{{ "%+d"|format(it.diff) }}{% endif %}</td>
+      <td>{% if it.diff < 0 %}<span class="short">חוסר {{ -it.diff }}</span>{% elif it.diff > 0 %}<span class="over">עודף {{ it.diff }}</span>{% endif %}{% if it.reason %} – {{ it.reason }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="2">סה"כ יחידות</th><th class="c num">{{ total_requested }}</th><th class="c num">{{ total_supplied }}</th><th class="c num {% if total_supplied < total_requested %}short{% endif %}">{% if total_supplied == total_requested %}–{% else %}{{ "%+d"|format(total_supplied - total_requested) }}{% endif %}</th><th>{% if shortage_count %}{{ shortage_count }} פריטים בחוסר{% else %}סופק במלואו{% endif %}</th></tr></tfoot>
+</table>
+{% if order.customer_notes %}<div class="notes"><h3>הערות הסניף</h3><p>{{ order.customer_notes }}</p></div>{% endif %}
+{% if order.kitchen_notes %}<div class="notes"><h3>הערות המטבח</h3><p>{{ order.kitchen_notes }}</p></div>{% endif %}
+{% block receipt %}
+<div class="sig-grid">
+  <div class="sig-box"><h3>שם המקבל/ת</h3><div class="sig-line"></div></div>
+  <div class="sig-box"><h3>חתימת המקבל/ת</h3><div class="sig-line"></div></div>
+</div>
+<p class="disclaimer">תעודת משלוח זו משקפת את הכמויות הסופיות שאושרו על ידי המטבח ואינה ניתנת לשינוי. אישור הקבלה מתבצע במערכת.</p>
+{% endblock %}
+{% endblock %}

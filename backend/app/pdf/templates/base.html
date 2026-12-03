@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+{{ font_css }}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Heebo',sans-serif;direction:rtl;text-align:right;color:#1a1a1a;font-size:11.5pt;line-height:1.45}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1a1a1a;padding-bottom:4mm;margin-bottom:5mm}
+header .brand{font-size:10pt;color:#555}
+header .brand b{display:block;font-size:13pt;color:#1a1a1a}
+h1{font-size:19pt;margin:0 0 1mm;font-weight:700}
+.subtitle{font-size:10.5pt;color:#555;margin:0}
+.badge{display:inline-block;border:1.5px solid #1a1a1a;border-radius:3mm;padding:1mm 4mm;font-weight:700;font-size:10.5pt}
+.badge.draft{border-style:dashed;color:#8a4b00;border-color:#8a4b00}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 8mm;background:#f4f4f4;border-radius:2mm;padding:3.5mm 5mm;margin-bottom:6mm}
+.meta div{font-size:10.5pt}
+.meta span{display:block;color:#666;font-size:9pt}
+.meta b{font-size:11.5pt}
+table{width:100%;border-collapse:collapse;margin-bottom:5mm}
+th,td{border:1px solid #c8c8c8;padding:2.2mm 3mm;text-align:right;vertical-align:middle}
+th{background:#e9e9e9;font-weight:700;font-size:10.5pt}
+td.c,th.c{text-align:center}
+tbody tr:nth-child(even) td{background:#fafafa}
+tfoot th{background:#e0e0e0;font-size:11.5pt}
+.short{color:#a40000;font-weight:700}
+.over{color:#0b5d1e;font-weight:700}
+.ok{color:#2e7d32}
+.cat{font-size:9.5pt;color:#666}
+.notes{border:1px solid #c8c8c8;border-radius:2mm;padding:3mm 4mm;margin-bottom:4mm;background:#fffdf5}
+.notes h3{margin:0 0 1.5mm;font-size:10.5pt;color:#555}
+.notes p{margin:0;white-space:pre-wrap}
+.check{width:7mm;height:7mm;border:1.5px solid #333;border-radius:1.2mm;display:inline-block}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
+.sig-box{border:1px solid #c8c8c8;border-radius:2mm;padding:3mm 4mm;min-height:38mm}
+.sig-box h3{margin:0 0 2mm;font-size:10.5pt;color:#555}
+.sig-box img{max-width:100%;max-height:30mm;display:block;margin:0 auto}
+.sig-line{border-bottom:1px solid #333;height:18mm;margin:4mm 0 2mm}
+.disclaimer{font-size:9pt;color:#666;margin-top:5mm;border-top:1px solid #ddd;padding-top:2mm}
+footer{position:fixed;bottom:0;left:0;right:0;font-size:8.5pt;color:#777;display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:1.5mm}
+.page-wrap{padding-bottom:10mm}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<header>
+  <div>
+    <h1>{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+  </div>
+  <div class="brand"><b>המטבח המרכזי</b>הזמנה מס' <span class="num">{{ order.id }}</span></div>
+</header>
+{% block body %}{% endblock %}
+</div>
+<footer>
+  <span>{{ footer_label }} · גרסה <span class="num">{{ revision }}</span></span>
+  <span>הופק: <span class="num">{{ generated_at }}</span></span>
+</footer>
+</body>
+</html>

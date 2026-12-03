@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<p><span class="badge draft">מסמך הכנה פנימי – אינו תעודת משלוח</span></p>
+<div class="meta">
+  <div><span>סניף</span><b>{{ branch.display_name }}</b></div>
+  <div><span>מועד שליחת ההזמנה</span><b class="num">{{ submitted_at }}</b></div>
+  <div><span>סטטוס</span><b>{{ status_label }}</b></div>
+</div>
+<table>
+  <thead><tr><th class="c" style="width:8mm">#</th><th>מוצר</th><th style="width:22mm">קטגוריה</th><th class="c" style="width:22mm">כמות מבוקשת</th><th class="c" style="width:18mm">הוכן</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td class="c num">{{ loop.index }}</td>
+      <td>{{ it.name }}{% if it.is_proposal %} <span class="cat">(הצעה למוצר חדש)</span>{% endif %}</td>
+      <td class="cat">{{ it.category_label }}</td>
+      <td class="c num"><b>{{ it.requested }}</b></td>
+      <td class="c"><span class="check"></span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="3">סה"כ יחידות</th><th class="c num">{{ total_requested }}</th><th></th></tr></tfoot>
+</table>
+{% if order.customer_notes %}
+<div class="notes"><h3>הערות הסניף</h3><p>{{ order.customer_notes }}</p></div>
+{% endif %}
+<p class="disclaimer">דף עבודה להכנה במטבח. הכמויות שיסופקו בפועל ייקבעו בעת האישור הסופי של ההזמנה.</p>
+{% endblock %}

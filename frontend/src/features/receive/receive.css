@@ -1,0 +1,45 @@
+.receive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .receive {
+    grid-template-columns: 1fr;
+  }
+}
+.receive__form {
+  display: grid;
+  gap: 16px;
+}
+.receive__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sigpad {
+  position: relative;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 100%;
+  background-position: 0 72%;
+  background-repeat: no-repeat;
+  touch-action: none;
+}
+.sigpad__canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.sigpad__hint {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--ink-3);
+  pointer-events: none;
+}

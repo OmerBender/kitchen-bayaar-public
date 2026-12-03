@@ -1,0 +1,14 @@
+[
+  {"name": "כריך טונה", "category": "SANDWICH"},
+  {"name": "כריך גבינה צהובה", "category": "SANDWICH"},
+  {"name": "כריך אבוקדו וביצה", "category": "SANDWICH"},
+  {"name": "כריך חביתה", "category": "SANDWICH"},
+  {"name": "כריך פסטרמה", "category": "SANDWICH"},
+  {"name": "כריך גבינת שמנת וזיתים", "category": "SANDWICH"},
+  {"name": "כריך סלמון מעושן", "category": "SANDWICH"},
+  {"name": "כריך טבעוני חומוס וירקות", "category": "SANDWICH"},
+  {"name": "סלט ירקות ישראלי", "category": "SALAD"},
+  {"name": "סלט טונה", "category": "SALAD"},
+  {"name": "סלט קינואה", "category": "SALAD"},
+  {"name": "סלט יווני", "category": "SALAD"}
+]

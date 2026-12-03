@@ -1,0 +1,16 @@
+{% extends "delivery_note.html" %}
+{% block receipt %}
+<div class="sig-grid">
+  <div class="sig-box">
+    <h3>אישור קבלה</h3>
+    <p style="margin:0 0 1.5mm">שם המקבל/ת: <b>{{ receipt.receiver_name }}</b></p>
+    <p style="margin:0 0 1.5mm">מועד האישור: <b class="num">{{ received_at }}</b></p>
+    <p style="margin:0;font-size:9.5pt;color:#666">מזהה חתימה: <span class="num">{{ receipt.signature_sha256[:16] }}</span></p>
+  </div>
+  <div class="sig-box">
+    <h3>חתימת המקבל/ת</h3>
+    <img alt="חתימה" src="data:image/png;base64,{{ signature_b64 }}">
+  </div>
+</div>
+<p class="disclaimer">אישור הקבלה מתעד שהמשלוח התקבל בסניף בהתאם לכמויות הסופיות לעיל. החתימה הדיגיטלית מהווה אישור תפעולי בלבד ואינה חתימה אלקטרונית מאושרת או אימות זהות.</p>
+{% endblock %}

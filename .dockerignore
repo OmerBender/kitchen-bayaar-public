@@ -1,0 +1,15 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+frontend/dist-single
+backend/storage
+backend/kitchen_order_backend.egg-info
+e2e
+samples
+backups
+.env
+.env.*
+!.env.production.example
+*.tar.gz

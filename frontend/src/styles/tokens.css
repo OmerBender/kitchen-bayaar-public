@@ -1,0 +1,132 @@
+/* Design tokens.
+   Layout concept: work surfaces, not a marketing page. Branch screens: catalog list + a sticky
+   order summary (bottom sheet on phones). Kitchen screens: a queue filtered by branch/status and
+   an order sheet with requested-vs-supplied cells. One typeface (Heebo), tabular digits everywhere. */
+:root {
+  /* colour */
+  --bg: #f1f4f1;            /* pale sage-grey paper */
+  --surface: #ffffff;
+  --surface-2: #e8ede9;     /* sunken panels, table heads */
+  --ink: #17221d;           /* deep green-black */
+  --ink-2: #4e5b55;         /* secondary text */
+  --ink-3: #7c8883;         /* placeholders, captions */
+  --line: #d3dad5;
+  --line-strong: #a9b4ae;
+  --accent: #9e1d20;        /* brand bordeaux: primary actions */
+  --accent-ink: #fdf3e7;
+  --accent-soft: #f4dedd;
+  --kitchen: #9e1d20;       /* brand bordeaux: kitchen chrome */
+  --kitchen-soft: #f4dedd;
+  --kitchen-ink: #fdf3e7;
+  --short: #b4531c;         /* paprika: shortage */
+  --short-soft: #f6e3d8;
+  --over: #2e6b3a;
+  --over-soft: #ddeedd;
+  --warn: #a67c00;
+  --warn-soft: #f7edc9;
+  --danger: #9b2c2c;
+  --danger-soft: #f6dcdc;
+  --focus: #9e1d20;
+  /* brand (sampled from the בינר logo PDF) */
+  --brand: #9e1d20;         /* bordeaux */
+  --brand-deep: #7a1417;
+  --brand-ink: #fdf3e7;     /* cream wordmark */
+  /* charts (validated with the dataviz palette checker, light + dark) */
+  --chart-supplied: #238f5f;
+  --chart-requested: #7c8883;
+  --chart-short: #c9571b;
+  --chart-grid: #e1e6e2;
+
+  /* type */
+  --font: "Heebo", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+
+  /* shape & space */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(23, 34, 29, 0.06), 0 1px 1px rgba(23, 34, 29, 0.04);
+  --shadow-2: 0 8px 24px rgba(23, 34, 29, 0.12);
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121816;
+    --surface: #1a2320;
+    --surface-2: #222d29;
+    --ink: #e9efeb;
+    --ink-2: #aab6b0;
+    --ink-3: #7c8883;
+    --line: #2d3934;
+    --line-strong: #46544e;
+    --accent: #d9686a;
+    --accent-ink: #1d0a0b;
+    --accent-soft: #3d1a1b;
+    --kitchen: #d9686a;
+    --kitchen-soft: #3d1a1b;
+    --kitchen-ink: #1d0a0b;
+    --short: #e4875a;
+    --short-soft: #3e2518;
+    --over: #7cc48a;
+    --over-soft: #1f3524;
+    --warn: #e0b64a;
+    --warn-soft: #3a3014;
+    --danger: #e07070;
+    --danger-soft: #3d1d1d;
+    --focus: #d9686a;
+    --brand: #8a1a1d;
+    --brand-deep: #6a1215;
+    --brand-ink: #fdf3e7;
+    --chart-supplied: #2f9a6a;
+    --chart-requested: #8a968f;
+    --chart-short: #d9743f;
+    --chart-grid: #2d3934;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121816;
+  --surface: #1a2320;
+  --surface-2: #222d29;
+  --ink: #e9efeb;
+  --ink-2: #aab6b0;
+  --ink-3: #7c8883;
+  --line: #2d3934;
+  --line-strong: #46544e;
+  --accent: #d9686a;
+  --accent-ink: #1d0a0b;
+  --accent-soft: #3d1a1b;
+  --kitchen: #d9686a;
+  --kitchen-soft: #3d1a1b;
+  --kitchen-ink: #1d0a0b;
+  --short: #e4875a;
+  --short-soft: #3e2518;
+  --over: #7cc48a;
+  --over-soft: #1f3524;
+  --warn: #e0b64a;
+  --warn-soft: #3a3014;
+  --danger: #e07070;
+  --danger-soft: #3d1d1d;
+  --focus: #d9686a;
+  --brand: #8a1a1d;
+  --brand-deep: #6a1215;
+  --brand-ink: #fdf3e7;
+  --chart-supplied: #2f9a6a;
+  --chart-requested: #8a968f;
+  --chart-short: #d9743f;
+  --chart-grid: #2d3934;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

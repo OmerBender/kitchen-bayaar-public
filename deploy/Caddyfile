@@ -1,0 +1,43 @@
+# Reverse proxy with automatic HTTPS (Let's Encrypt). DOMAIN comes from .env.
+# Only Caddy is exposed to the internet; the app and PostgreSQL live on internal networks.
+#
+# Forwarded headers: Caddy trusts NO upstream proxy (no `trusted_proxies` option anywhere), so
+# whatever a client sends in X-Forwarded-* / Forwarded / X-Real-IP is discarded and replaced below
+# with values Caddy itself observed. The app in turn trusts these headers only from Caddy's fixed
+# internal address (FORWARDED_ALLOW_IPS in docker-compose.prod.yml).
+{
+	servers {
+		# HTTP/1.1, HTTP/2 and HTTP/3; no proxy-protocol listener.
+		protocols h1 h2 h3
+	}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+	# PDFs can take a few seconds (Chromium render on first request).
+	reverse_proxy app:8000 {
+		# Set fresh, never appended to a client-supplied value.
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up -Forwarded
+		header_up -X-Real-IP
+		transport http {
+			read_timeout 120s
+		}
+	}
+	log {
+		output file /data/access.log {
+			roll_size 20mb
+			roll_keep 10
+		}
+	}
+}
+
+# Plain HTTP is only a redirect to HTTPS (Caddy does this automatically for {$DOMAIN}).

@@ -1,0 +1,117 @@
+# =====================================================================================
+# Secrets and local configuration — never commit
+# =====================================================================================
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.local
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+
+# =====================================================================================
+# Private data: databases, backups, signatures, generated documents, uploads
+# =====================================================================================
+backend/storage/
+storage/
+uploads/
+backups/
+*.dump
+*.sql.gz
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+# Signatures and documents produced at runtime live in backend/storage/ (ignored above).
+# The only committed PDFs/PNGs are the synthetic examples in samples/ and the UI assets.
+
+# =====================================================================================
+# Python
+# =====================================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.ipynb_checkpoints/
+
+# =====================================================================================
+# Node.js / React / Vite
+# =====================================================================================
+node_modules/
+frontend/dist/
+frontend/dist-single/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.eslintcache
+coverage/
+
+# Playwright / end-to-end artefacts
+e2e/shots/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# =====================================================================================
+# Docker
+# =====================================================================================
+docker-compose.override.yml
+.docker/
+
+# =====================================================================================
+# macOS / editors
+# =====================================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# =====================================================================================
+# Private files kept out of the public copy
+# =====================================================================================
+CLAUDE.md
+AGENTS.md
+.claude/
+.codex/
+*.env
+.envrc
+.npmrc
+.pypirc
